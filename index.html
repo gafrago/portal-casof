@@ -1,191 +1,72 @@
 ﻿<!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portal Web Casino de Oficiales</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="manifest" href="manifest.json">
-    <style>
-        /* Transición suave para todos los cambios de color */
-        * { transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease; }
-        
-        body { background-color: #f1f5f9; }
-        body.dark { background-color: #0f172a; color: #f1f5f9; }
-
-        .card-hover { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
-        .card-hover:hover { transform: translateY(-8px); }
-
-        /* Estilos específicos para modo oscuro */
-        .dark .bg-white { background-color: #1e293b !important; border-color: #334155 !important; }
-        .dark .text-slate-900 { color: #f1f5f9 !important; }
-        .dark .text-slate-800 { color: #f8fafc !important; }
-        .dark .text-slate-700 { color: #cbd5e1 !important; }
-        .dark .text-slate-600 { color: #94a3b8 !important; }
-        .dark .text-slate-500 { color: #64748b !important; }
-        .dark .border-slate-200 { border-color: #334155 !important; }
-        .dark .bg-slate-50 { background-color: #1e293b !important; }
-        .dark .bg-slate-100 { background-color: #334155 !important; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Casino de Oficiales - BAM Resistencia</title>
+<link rel="manifest" href="manifest.json">
+<style>
+:root { --fondo:#f1f5f9; --panel:#fff; --borde:#d5dde8; --tinta:#0f172a; --tinta2:#51607a; --azul:#1d4ed8; color-scheme:light; }
+.dark { --fondo:#0f172a; --panel:#1e293b; --borde:#3b4a61; --tinta:#f1f5f9; --tinta2:#a9b7cb; --azul:#93c5fd; color-scheme:dark; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--fondo); color:var(--tinta); font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+h1,h2,p { margin:0; }
+.ancho { max-width:960px; margin:0 auto; padding:1rem; }
+header { background:var(--panel); border-bottom:1px solid var(--borde); }
+header .ancho { display:flex; justify-content:space-between; align-items:center; gap:1rem; }
+button { font:inherit; font-weight:600; color:inherit; background:none; border:1px solid var(--borde); border-radius:.6rem; padding:.5rem .9rem; cursor:pointer; }
+:focus-visible { outline:3px solid #f59e0b; outline-offset:2px; }
+.logo { display:block; height:140px; margin:1.5rem auto; object-fit:contain; }
+.banda { background:#1d4ed8; color:#fff; border-radius:1.3rem; padding:1.8rem; }
+.banda h1 { font-size:1.8rem; line-height:1.2; margin-bottom:.4rem; }
+.grilla { display:grid; gap:1.2rem; grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr)); margin:1.5rem 0 2.5rem; }
+.tarjeta { display:block; background:var(--panel); border:1px solid var(--borde); border-radius:1rem; padding:1.4rem; color:inherit; text-decoration:none; }
+.tarjeta:hover { border-color:var(--azul); }
+.tarjeta h2 { font-size:1.2rem; } .tarjeta p { color:var(--tinta2); } .tarjeta b { color:var(--azul); display:block; margin-top:.8rem; }
+footer { text-align:center; color:var(--tinta2); font-size:.85rem; padding:1rem; }
+</style>
 </head>
-<body class="min-h-screen font-sans text-slate-900">
+<body>
+<header><div class="ancho"><strong>Casino de Oficiales</strong><button id="tema" type="button">Modo oscuro</button></div></header>
+<main class="ancho">
+  <img class="logo" src="logo.png" alt="Emblema del Casino de Oficiales" onerror="this.remove()">
+  <div class="banda"><h1>Casino de Oficiales - BAMSIS</h1><p>Alojamiento, racionamiento y cuenta personal</p></div>
+  <div class="grilla" id="accesos">
+    <!-- Se muestran estos formularios hasta que se complete URL_SISTEMA, más abajo. -->
+    <a class="tarjeta" href="https://forms.gle/gjvyPy2gfHdsLbhj6" target="_blank" rel="noopener"><h2>Registro de alojamiento</h2><p>Carga de datos personales</p><b>Abrir formulario</b></a>
+    <a class="tarjeta" href="https://forms.gle/tBTTzfUiTUytE8TJA" target="_blank" rel="noopener"><h2>Registro de racionamiento</h2><p>Pedido de almuerzo y cena</p><b>Abrir formulario</b></a>
+  </div>
+  <div class="grilla">
+    <a class="tarjeta" href="mailto:casoficiales_sis@faa.mil.ar"><h2>Correo</h2><p>casoficiales_sis@faa.mil.ar</p></a>
+    <div class="tarjeta"><h2>RTI</h2><p>31106</p></div>
+  </div>
+</main>
+<footer>&copy; 2026 Casino de Oficiales - BAM Resistencia</footer>
+<script>
+  // Pegar entre las comillas la dirección de la aplicación web (termina en /exec).
+  const URL_SISTEMA = '';
 
-    <nav class="bg-white border-b border-slate-200 p-4 sticky top-0 z-50 shadow-sm">
-        <div class="max-w-5xl mx-auto flex justify-between items-center">
-            <div class="flex items-center space-x-3">
-                
-                <span class="text-xl font-bold tracking-tight">Corporate Web</span>
-            </div>
-            
-            <div class="flex items-center space-x-4">
-                <button onclick="toggleDarkMode()" class="p-2 rounded-xl bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-slate-700 dark:text-amber-400 transition-all shadow-inner">
-                    <svg id="sunIcon" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m12.728 0l-.707-.707M6.343 6.343l-.707-.707M12 8a4 4 0 100 8 4 4 0 000-8z" />
-                    </svg>
-                    <svg id="moonIcon" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
-                    </svg>
-                </button>
-                <div class="hidden md:block bg-blue-100 text-blue-700 px-4 py-1.5 rounded-lg font-mono font-bold text-sm" id="clock">00:00:00</div>
-            </div>
-        </div>
-    </nav>
-
-    <div class="max-w-5xl mx-auto px-6 mt-8">
-        <div class="relative w-full">
-            <input type="text" id="searchBar" onkeyup="filtrarBotones()" placeholder="Buscar en el portal..." 
-                   class="w-full pl-12 pr-4 py-3 rounded-2xl border border-slate-300 shadow-sm focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none dark:bg-slate-800 dark:border-slate-700 dark:text-white transition-all">
-            <svg class="w-6 h-6 text-slate-400 absolute left-4 top-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
-            </svg>
-        </div>
-    </div>
-
-    <main class="max-w-5xl mx-auto mt-8 p-6">
-        
-<div class="flex justify-center my-10">
-    <div class="relative group">
-        <div class="absolute -inset-1 bg-gradient-to-r from-blue-600 to-amber-500 rounded-full blur opacity-25 group-hover:opacity-50 transition duration-1000"></div>
-        
-        <img src="logo.png" 
-             alt="Emblema Corporativo" 
-             class="relative h-32 w-32 md:h-40 md:w-40 object-contain drop-shadow-2xl">
-    </div>
-</div>
-
-
-
-        <div class="bg-blue-600 rounded-3xl p-8 mb-12 text-white flex flex-col md:flex-row items-center justify-between shadow-xl">
-            <div class="md:w-2/3">
-                <h2 class="text-3xl font-extrabold mb-2">Casino de Oficiales - BAMSIS</h2>
-                <p class="text-blue-100 text-lg">Gestión de alojamiento y racionamiento</p>
-            </div>
-            
-        </div>
-
-        <h2 class="text-lg font-bold text-slate-700 uppercase tracking-widest mb-6 border-l-4 border-blue-600 pl-3">Formularios Públicos</h2>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
-            <a href="https://forms.gle/gjvyPy2gfHdsLbhj6" target="_blank" class="card-hover bg-white p-8 rounded-2xl border border-slate-200 flex flex-col no-underline shadow-sm">
-                <div class="bg-blue-600 w-12 h-12 rounded-lg flex items-center justify-center mb-4 shadow-lg text-white font-bold text-xl text-center">01</div>
-                <h3 class="text-xl font-bold text-slate-800 mb-2">Registro de alojamiento</h3>
-                <p class="text-slate-500 text-sm leading-relaxed mb-4">Carga de datos personales</p>
-                <div class="mt-auto text-blue-600 font-semibold flex items-center text-sm">Abrir Formulario <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg></div>
-            </a>
-            <a href="https://forms.gle/tBTTzfUiTUytE8TJA" target="_blank" class="card-hover bg-white p-8 rounded-2xl border border-slate-200 flex flex-col no-underline shadow-sm">
-                <div class="bg-blue-600 w-12 h-12 rounded-lg flex items-center justify-center mb-4 shadow-lg text-white font-bold text-xl text-center">02</div>
-                <h3 class="text-xl font-bold text-slate-800 mb-2">Registro de racionamiento</h3>
-                <p class="text-slate-500 text-sm leading-relaxed mb-4">Carga de datos</p>
-                <div class="mt-auto text-blue-600 font-semibold flex items-center text-sm">Abrir Formulario <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg></div>
-            </a>
-        </div>
-
-        <h2 class="text-lg font-bold text-slate-700 uppercase tracking-widest mb-6 border-l-4 border-amber-500 pl-3">Planillas de Gestión (Privado)</h2>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
-            <a href="https://docs.google.com/spreadsheets/d/1F-ReLMmjN92y_weyVa2xq8mVrQrLLBB0uUgV1uQ8mVs/edit?usp=sharing" target="_blank" class="card-hover bg-slate-800 p-8 rounded-2xl border border-slate-700 flex flex-col no-underline text-white">
-                <div class="bg-amber-500 w-12 h-12 rounded-lg flex items-center justify-center mb-4 shadow-lg text-white">
-                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
-  <path stroke-linecap="round" stroke-linejoin="round" d="M3.375 19.5h17.25m-17.25 0a1.125 1.125 0 0 1-1.125-1.125M3.375 19.5h7.5c.621 0 1.125-.504 1.125-1.125m-9.75 0V5.625m0 12.75v-1.5c0-.621.504-1.125 1.125-1.125m18.375 2.625V5.625m0 12.75c0 .621-.504 1.125-1.125 1.125m1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125m0 3.75h-7.5A1.125 1.125 0 0 1 12 18.375m9.75-12.75c0-.621-.504-1.125-1.125-1.125H3.375c-.621 0-1.125.504-1.125 1.125m19.5 0v1.5c0 .621-.504 1.125-1.125 1.125M2.25 5.625v1.5c0 .621.504 1.125 1.125 1.125m0 0h17.25m-17.25 0h7.5c.621 0 1.125.504 1.125 1.125M3.375 8.25c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125m17.25-3.75h-7.5c-.621 0-1.125.504-1.125 1.125m8.625-1.125c.621 0 1.125.504 1.125 1.125v1.5c0 .621-.504 1.125-1.125 1.125m-17.25 0h7.5m-7.5 0c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125M12 10.875v-1.5m0 1.5c0 .621-.504 1.125-1.125 1.125M12 10.875c0 .621.504 1.125 1.125 1.125m-2.25 0c.621 0 1.125.504 1.125 1.125M13.125 12h7.5m-7.5 0c-.621 0-1.125.504-1.125 1.125M20.625 12c.621 0 1.125.504 1.125 1.125v1.5c0 .621-.504 1.125-1.125 1.125m-17.25 0h7.5M12 14.625v-1.5m0 1.5c0 .621-.504 1.125-1.125 1.125M12 14.625c0 .621.504 1.125 1.125 1.125m-2.25 0c.621 0 1.125.504 1.125 1.125m0 1.5v-1.5m0 0c0-.621.504-1.125 1.125-1.125m0 0h7.5" />
-</svg>
-
-                </div>
-                <h3 class="text-xl font-bold mb-2 text-amber-400">Registro alojamiento</h3>
-                <p class="text-slate-400 text-sm mb-4">Control administrativo.</p>
-                <span class="text-[10px] font-mono bg-slate-700 px-2 py-1 rounded text-slate-300 self-start uppercase">Administrador</span>
-            </a>
-            <a href="https://docs.google.com/spreadsheets/d/1VloZ3NkU7uAJ6sX4x3Bz72nV6eOsLLL4j3B1xpenoKI/edit?usp=sharing" target="_blank" class="card-hover bg-slate-800 p-8 rounded-2xl border border-slate-700 flex flex-col no-underline text-white">
-                <div class="bg-amber-500 w-12 h-12 rounded-lg flex items-center justify-center mb-4 shadow-lg text-white">
-                   <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
-  <path stroke-linecap="round" stroke-linejoin="round" d="M3.375 19.5h17.25m-17.25 0a1.125 1.125 0 0 1-1.125-1.125M3.375 19.5h7.5c.621 0 1.125-.504 1.125-1.125m-9.75 0V5.625m0 12.75v-1.5c0-.621.504-1.125 1.125-1.125m18.375 2.625V5.625m0 12.75c0 .621-.504 1.125-1.125 1.125m1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125m0 3.75h-7.5A1.125 1.125 0 0 1 12 18.375m9.75-12.75c0-.621-.504-1.125-1.125-1.125H3.375c-.621 0-1.125.504-1.125 1.125m19.5 0v1.5c0 .621-.504 1.125-1.125 1.125M2.25 5.625v1.5c0 .621.504 1.125 1.125 1.125m0 0h17.25m-17.25 0h7.5c.621 0 1.125.504 1.125 1.125M3.375 8.25c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125m17.25-3.75h-7.5c-.621 0-1.125.504-1.125 1.125m8.625-1.125c.621 0 1.125.504 1.125 1.125v1.5c0 .621-.504 1.125-1.125 1.125m-17.25 0h7.5m-7.5 0c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125M12 10.875v-1.5m0 1.5c0 .621-.504 1.125-1.125 1.125M12 10.875c0 .621.504 1.125 1.125 1.125m-2.25 0c.621 0 1.125.504 1.125 1.125M13.125 12h7.5m-7.5 0c-.621 0-1.125.504-1.125 1.125M20.625 12c.621 0 1.125.504 1.125 1.125v1.5c0 .621-.504 1.125-1.125 1.125m-17.25 0h7.5M12 14.625v-1.5m0 1.5c0 .621-.504 1.125-1.125 1.125M12 14.625c0 .621.504 1.125 1.125 1.125m-2.25 0c.621 0 1.125.504 1.125 1.125m0 1.5v-1.5m0 0c0-.621.504-1.125 1.125-1.125m0 0h7.5" />
-</svg>
-
-                </div>
-                <h3 class="text-xl font-bold mb-2 text-amber-400">Registro racionamiento</h3>
-                <p class="text-slate-400 text-sm mb-4">Control administrativo</p>
-                <span class="text-[10px] font-mono bg-slate-700 px-2 py-1 rounded text-slate-300 self-start uppercase">Administrador</span>
-            </a>
-        </div>
-
-        <h2 class="text-lg font-bold text-slate-700 uppercase tracking-widest mb-6 border-l-4 border-green-500 pl-3">CONTACTO</h2>
-        <div class="bg-white rounded-3xl shadow-sm border border-slate-200 overflow-hidden grid grid-cols-1 md:grid-cols-2">
-            <a href="casoficiales_sis@faa.mil.ar" class="p-6 flex items-center space-x-4 hover:bg-slate-50 transition-colors border-b md:border-b-0 md:border-r border-slate-100">
-                <div class="bg-blue-100 p-3 rounded-full text-blue-600"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg></div>
-                <div><p class="text-xs text-slate-400 font-bold uppercase">Email</p><p class="text-slate-700 text-sm font-medium">casoficiales_sis@faa.mil.ar</p></div>
-            </a>
-            <a href="tel:+123456789" class="p-6 flex items-center space-x-4 hover:bg-slate-50 transition-colors">
-                <div class="bg-green-100 p-3 rounded-full text-green-600"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg></div>
-                <div><p class="text-xs text-slate-400 font-bold uppercase">RTI</p><p class="text-slate-700 text-sm font-medium">31106</p></div>
-            </a>
-        </div>
-    </main>
-
-    <footer class="py-12 text-center text-slate-400 text-xs">
-        <p class="font-bold tracking-widest text-slate-500 mb-1 uppercase">Plataforma Corporativa Segura</p>
-        <p>&copy; 2026 Reservados todos los derechos.</p>
-    </footer>
-
-    <script>
-        // 1. MODO OSCURO
-        function toggleDarkMode() {
-            const body = document.body;
-            const sun = document.getElementById('sunIcon');
-            const moon = document.getElementById('moonIcon');
-            
-            body.classList.toggle('dark');
-            const isDark = body.classList.contains('dark');
-            
-            // Cambiar iconos
-            if (isDark) {
-                sun.classList.remove('hidden');
-                moon.classList.add('hidden');
-            } else {
-                sun.classList.add('hidden');
-                moon.classList.remove('hidden');
-            }
-        }
-
-        // 2. BUSCADOR
-        function filtrarBotones() {
-            const input = document.getElementById('searchBar');
-            const filter = input.value.toLowerCase();
-            const cards = document.querySelectorAll('.card-hover, .grid a');
-            cards.forEach(card => {
-                const text = card.innerText.toLowerCase();
-                card.style.display = text.includes(filter) ? "" : "none";
-            });
-        }
-
-        // 3. RELOJ
-        function updateClock() {
-            const now = new Date();
-            document.getElementById('clock').innerText = now.toLocaleTimeString('es-ES');
-        }
-        setInterval(updateClock, 1000);
-        updateClock();
-
-        // 4. PWA
-        if ('serviceWorker' in navigator) {
-            window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js'));
-        }
-    </script>
+  if (URL_SISTEMA) {
+    const a = document.createElement('a');
+    a.className = 'tarjeta';
+    a.href = URL_SISTEMA;
+    a.innerHTML = '<h2>Entrar al sistema</h2><p>Pedí alojamiento y raciones, y consultá tu cuenta.</p><b>Entrar</b>';
+    document.getElementById('accesos').replaceChildren(a);
+  }
+  const boton = document.getElementById('tema');
+  function tema(oscuro) {
+    document.body.classList.toggle('dark', oscuro);
+    boton.textContent = oscuro ? 'Modo claro' : 'Modo oscuro';
+  }
+  let guardado = null;
+  try { guardado = localStorage.getItem('tema'); } catch (e) { /* sin almacenamiento */ }
+  tema(guardado ? guardado === 'oscuro' : matchMedia('(prefers-color-scheme: dark)').matches);
+  boton.onclick = () => {
+    const oscuro = !document.body.classList.contains('dark');
+    tema(oscuro);
+    try { localStorage.setItem('tema', oscuro ? 'oscuro' : 'claro'); } catch (e) { /* sin almacenamiento */ }
+  };
+  if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+</script>
 </body>
 </html>
